@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bai2</title>
+    <script>
+        function tinhtong(){
+            let sokm = parseFloat(document.getElementById("sokm").value);
+            let tong = 0 ; 
+            if(isNaN(sokm)){
+                alert("vui long nhap so km da di");
+                return;
+            }
+            if(sokm<0){
+                alert("sokm phai la so duong");
+                return;
+            }
+            
+            if(sokm<=10){
+                tong=sokm*15000;
+            }else if(sokm>10 && sokm<50){
+                tong=10*15000+(sokm-10)*12000;
+            }
+            else{
+                tong = 10*15000+40*12000+(sokm-50)*9000;   
+            }
+            document.getElementById("tong").value=tong.toLocaleString('vi-VN')+"VND";
+        }
+        function xoaform(){
+            document.getElementById("sokm").value="";
+            document.getElementById("tong").value="";
+        }
+    </script>
+</head>
+<body>
+    <table border="1">
+        <tr>
+            <th colspan="2">Chuong trinh tinh tien taxi</th>
+        </tr>
+        <tr>
+            <td>so km da di duoc</td>
+            <td ><input type="number" id="sokm" placeholder="vd: 14"></td> 
+        </tr>
+        <tr>
+            <td>tien thanh toan</td>
+            <td><input type="text" id="tong"  readonly></td>
+        </tr>
+        <tr >
+            <td colspan="2" >
+                <button onclick="xoaform()">xoa</button>
+                <button onclick="tinhtong()">tinh</button>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

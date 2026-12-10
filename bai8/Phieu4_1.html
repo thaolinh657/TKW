@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tìm các số lặp lại nhiều nhất</title>
+    <script>
+        function timNhieuNhat() {
+            var str = document.getElementById("nhapMang").value;
+            var arr = str.split(",");
+            for (var k = 0; k < arr.length; k++) {
+                arr[k] = Number(arr[k]); // Hoặc dùng: parseInt(arr[k])
+            }
+
+            var maxCount = 0;
+            for (var i = 0; i < arr.length; i++) {
+                var count = 0;
+                for (var j = i; j < arr.length; j++) {
+                    if (arr[i] == arr[j]) {
+                        count++;
+                    }
+                }
+                if (count > maxCount) {
+                    maxCount = count;
+                }
+            }
+            var ketQua = [];
+            for (var i = 0; i < arr.length; i++) {
+                var count = 0;
+                for (var j = i; j < arr.length; j++) {
+                    if (arr[i] == arr[j]) {
+                        count++;
+                    }
+                }
+                if (count == maxCount) {
+                    ketQua.push(arr[i]);
+                }
+            }
+            document.getElementById("kq").value = "[" + ketQua.join(",") + "]";
+        }
+    </script>
+</head>
+
+<body>
+    <table border="1">
+        <tr>
+            <th colspan="2">Bài số 1: Tìm các số lặp lại nhiều nhất</th>
+        </tr>
+        <tr>
+            <td>Nhập mảng số: </td>
+            <td><input type="text" id="nhapMang" size="35"></td>
+        </tr>
+        <tr>
+            <td>Kết quả: </td>
+            <td><input type="text" id="kq" readonly size="35"></td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center">
+                <button onclick="timNhieuNhat()">Tìm kết quả</button>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

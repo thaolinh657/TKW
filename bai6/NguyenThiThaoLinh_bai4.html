@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bai4</title>
+    <script>
+        function laSoNguyenTo(n) {
+        if (n < 2) return false;
+        if (n == 2 || n ==3 ) return true;
+        for (let i = 2; i*i <= n; i++) {
+            if (n % i === 0) return false;
+        }
+        return true;
+    }
+        function tinhtong(){
+            let n = parseFloat(document.getElementById("so").value);
+            let tong =0;
+            
+            if ( isNaN(n)) {
+            alert("Vui lòng nhập vào một số tự nhiên hợp lệ!");
+            return;
+        }
+
+        for (let i = 2; i <= n; i++) {
+            if (laSoNguyenTo(i)) {
+                tong += i;
+            }
+        }
+            document.getElementById("tong").value=tong;
+        }
+        function xoaform(){
+            document.getElementById("so").value="";
+            document.getElementById("tong").value="";
+        }
+    </script>
+</head>
+<body>
+     <table border="1">
+        <tr>
+            <th colspan="2">Tinh tong day so</th>
+        </tr>
+        <tr>
+            <td>Nhap n: </td>
+            <td><input type = "number" id="so" placeholder="vd: 14"></td>
+        </tr>
+        <tr>
+            <td>tong day so</td>
+            <td><input type = "text" id="tong" readonly></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <button onclick="xoaform()">xoa </button>
+                <button onclick="tinhtong()">tinh</button>
+            </td>
+            
+        </tr>
+    </table>
+</body>
+</html>

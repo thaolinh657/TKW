@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 1 - Nhập mảng màu và hậu tố</title>
+    <script>
+        function hienThi() {
+    var strColor = document.getElementById("nhapColor").value;
+    var strName = document.getElementById("nhapName").value;
+    
+    var color = strColor.split(",");
+    var arrName = strName.split(",");
+
+    var ketQua = "";
+    for (var i = 0; i < color.length; i++) {
+        var thuTu = i + 1;
+        var hauTo = "";
+        if (thuTu <= 3) {
+            hauTo = arrName[thuTu];
+        } else {
+            hauTo = arrName[0];
+        }
+        ketQua += thuTu + hauTo + " choice is " + color[i] + ".\n";
+    }
+    document.getElementById("kq").value = ketQua;
+}
+    </script>
+</head>
+
+<body>
+    <table border="1">
+        <tr>
+            <th colspan="2">Bài tập 1: Hiển thị màu theo thứ tự</th>
+        </tr>
+        <tr>
+            <td>Nhập mảng color: </td>
+            <td>
+                <input type="text" id="nhapColor" size="50" placeholder="Blue, Green, Red, Orange, Violet, Indigo, Yellow">
+            </td>
+        </tr>
+        <tr>
+            <td>Nhập mảng name: </td>
+            <td>
+                <input type="text" id="nhapName" size="50" placeholder="th, st, nd, rd">
+            </td>
+        </tr>
+        <tr>
+            <td>Kết quả: </td>
+            <td>
+                <textarea id="kq" rows="8" cols="48" readonly></textarea>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center">
+                <button onclick="hienThi()">Hiển thị kết quả</button>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

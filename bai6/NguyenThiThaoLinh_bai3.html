@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bai3</title>
+    <script>
+        function tinhtong(){
+            let n = parseFloat(document.getElementById("so").value);
+            let tong =0;
+            for(let i = 0 ; i  < n ; i ++){
+                if(i%2!=0) tong+=i;
+            }
+            document.getElementById("tong").value=tong;
+        }
+        function xoaform(){
+            document.getElementById("tong").value="";
+            document.getElementById("so").value="";
+        }
+    </script>
+</head>
+<body>
+    <table border="1">
+        <tr>
+            <th colspan="2">Tinh tong day so</th>
+        </tr>
+        <tr>
+            <td>Nhap n: </td>
+            <td><input type = "number" id="so" placeholder="vd: 14"></td>
+        </tr>
+        <tr>
+            <td>tong day so</td>
+            <td><input type = "text" id="tong" readonly></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <button onclick="xoaform()">xoa </button>
+                <button onclick="tinhtong()">tinh</button>
+            </td>
+            
+        </tr>
+    </table>
+</body>
+</html>

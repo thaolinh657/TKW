@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 8 - Bản Dùng Bảng Tối Giản</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font: 13px Arial, sans-serif; }
+        a { text-decoration: none; }
+        ul { list-style: none; }
+
+        .khung-trang { width: 1050px; margin: 0 auto; border: 1px solid #aaa; }
+
+        /* 1. HEADER */
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 12px 25px; text-align: center; }
+        .logo img { height: 60px; }
+        .banner img { height: 75px; }
+
+        /* 2. MENU NGANG */
+        .menu-ngang { background: #555; }
+        .menu-ngang ul { display: flex; }
+        .menu-ngang li { border-right: 1px solid #777; }
+        .menu-ngang a { display: block; padding: 10px 15px; color: #fff; font-weight: bold; }
+        .menu-ngang a:hover { color: #FF3399; }
+
+        /* 3. CONTENT (THÂN TRANG) */
+        .than-trang { display: flex; gap: 15px; padding: 12px; }
+
+        /* Cột trái: Danh mục */
+        .cot-trai { width: 25%; border: 1px solid #c9c9c9; align-self: flex-start; }
+        .tieu-de-dm { background: #555; color: #fff; font-weight: bold; text-align: center; padding: 8px; }
+        .menu-doc li { position: relative; border-bottom: 1px solid #eee; }
+        .menu-doc a { display: block; padding: 7px 8px; color: #000; font-size: 12px; white-space: nowrap; }
+        .menu-doc a:hover { color: #f60; }
+        .menu-con { display: none; position: absolute; top: 0; left: 100%; width: 200px; background: #fff; border: 1px solid #c9c9c9; z-index: 10; }
+        .menu-doc li:hover .menu-con { display: block; }
+
+        /* Cột phải: Bảng sản phẩm */
+        .cot-phai { width: 75%; }
+        .thanh-tieu-de { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #666; margin-bottom: 5px; }
+        .thanh-tieu-de span { background: #555; color: #fff; font-weight: bold; padding: 6px 12px; }
+        .thanh-tieu-de a { color: #333; font-size: 12px; }
+
+        /* CSS cho bảng sản phẩm */
+        .bang-sp {
+            width: calc(100% + 20px); /* Bù trừ 10px khoảng cách viền 2 bên để thẳng mép trên */
+            margin-left: -10px;
+            border-collapse: separate;
+            border-spacing: 10px; /* Tạo khoảng cách giữa các ô sản phẩm */
+            table-layout: fixed; /* Ép 4 cột có chiều rộng bằng nhau tuyệt đối */
+        }
+
+        .o-sp {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .o-sp:hover { border-color: #0070c0; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .o-sp img { max-width: 100%; height: 110px; margin-bottom: 8px; transition: 0.35s; }
+        .o-sp:hover img { transform: scale(1.08); }
+        .o-sp h4 a { display: block; color: #0070c0; margin-bottom: 5px; }
+        .o-sp p { color: red; margin-bottom: 8px; }
+        .o-sp .btn { display: inline-block; background: #036; color: #fff; padding: 5px 12px; border-radius: 8px; font-size: 11px; }
+        .o-sp .btn:hover { background: #f60; }
+    </style>
+</head>
+<body>
+
+<div class="khung-trang">
+    <!-- 1. HEADER -->
+    <div class="header">
+        <div class="logo">
+            <img src="logo.png" alt="Logo KPM">
+            <p>BRING VALUES TO CUSTOMERS</p>
+        </div>
+        <div class="banner"><img src="logo.png" alt="Banner"></div>
+    </div>
+
+    <!-- 2. MENU NGANG -->
+    <div class="menu-ngang">
+        <ul>
+            <li><a href="#">TRANG CHỦ</a></li>
+            <li><a href="#">GIỚI THIỆU</a></li>
+            <li><a href="#">SẢN PHẨM</a></li>
+            <li><a href="#">DỊCH VỤ</a></li>
+            <li><a href="#">Ý TƯỞNG</a></li>
+            <li><a href="#">TIN TỨC</a></li>
+            <li><a href="#">LIÊN HỆ</a></li>
+        </ul>
+    </div>
+
+    <!-- 3. CONTENT -->
+    <div class="than-trang">
+        <!-- Cột trái -->
+        <div class="cot-trai">
+            <div class="tieu-de-dm">DANH MỤC SẢN PHẨM</div>
+            <ul class="menu-doc">
+                <li><a href="#">&gt; Máy, phụ kiện máy ép cám viên</a></li>
+                <li><a href="#">&gt; Máy và phụ kiện máy ép viên gỗ</a></li>
+                <li>
+                    <a href="#">&gt; Máy và phụ kiện máy ép viên phân bón</a>
+                    <ul class="menu-con">
+                        <li><a href="#">&gt; Máy ép viên phân bón</a></li>
+                        <li><a href="#">&gt; Khuôn ép viên phân bón</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">&gt; Máy móc gia công khuôn ép cám</a></li>
+                <li><a href="#">&gt; Máy sản xuất thức ăn chăn nuôi</a></li>
+                <li><a href="#">&gt; Đá tăng cường độ cao</a></li>
+                <li><a href="#">&gt; Habermann Materials</a></li>
+                <li><a href="#">&gt; Mỡ bôi trơn thực phẩm</a></li>
+                <li><a href="#">&gt; Máy bơm dầu, bơm mỡ</a></li>
+                <li><a href="#">&gt; Thiết bị thủy lực</a></li>
+                <li><a href="#">&gt; Linh kiện thay thế máy may</a></li>
+            </ul>
+        </div>
+
+        <!-- Cột phải -->
+        <div class="cot-phai">
+            <div class="thanh-tieu-de">
+                <span>MÁY, PHỤ KIỆN MÁY ÉP CÁM VIÊN</span>
+                <a href="#">Xem thêm ::</a>
+            </div>
+
+            <!-- BẢNG SẢN PHẨM -->
+            <table class="bang-sp">
+                <tr>
+                    <td class="o-sp">
+                        <img src="logo.png" alt="SP1">
+                        <h4><a href="#">WASER CPM 7726</a></h4>
+                        <p>Giá: Liên hệ</p>
+                        <a href="#" class="btn">Xem chi tiết</a>
+                    </td>
+                    <td class="o-sp">
+                        <img src="logo.png" alt="SP2">
+                        <h4><a href="#">BUHLER DPHD-95136</a></h4>
+                        <p>Giá: Liên hệ</p>
+                        <a href="#" class="btn">Xem chi tiết</a>
+                    </td>
+                    <td class="o-sp">
+                        <img src="logo.png" alt="SP3">
+                        <h4><a href="#">BUHLER DPHD-95184</a></h4>
+                        <p>Giá: Liên hệ</p>
+                        <a href="#" class="btn">Xem chi tiết</a>
+                    </td>
+                    <td class="o-sp">
+                        <img src="logo.png" alt="SP4">
+                        <h4><a href="#">BUHLER DPHD-95134</a></h4>
+                        <p>Giá: Liên hệ</p>
+                        <a href="#" class="btn">Xem chi tiết</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="o-sp">
+                        <img src="logo.png" alt="SP5">
+                        <h4><a href="#">BUHLER DPHD-95135</a></h4>
+                        <p>Giá: Liên hệ</p>
+                        <a href="#" class="btn">Xem chi tiết</a>
+                    </td>
+                    <td class="o-sp">
+                        <img src="logo.png" alt="SP6">
+                        <h4><a href="#">BUHLER DPHD-95137</a></h4>
+                        <p>Giá: Liên hệ</p>
+                        <a href="#" class="btn">Xem chi tiết</a>
+                    </td>
+                    <td class="o-sp">
+                        <img src="logo.png" alt="SP7">
+                        <h4><a href="#">BUHLER DPHD-95138</a></h4>
+                        <p>Giá: Liên hệ</p>
+                        <a href="#" class="btn">Xem chi tiết</a>
+                    </td>
+                    <td class="o-sp">
+                        <img src="logo.png" alt="SP8">
+                        <h4><a href="#">BUHLER DPHD-95139</a></h4>
+                        <p>Giá: Liên hệ</p>
+                        <a href="#" class="btn">Xem chi tiết</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

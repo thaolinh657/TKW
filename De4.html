@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        header,
+        footer {
+            height: 50px;
+            width: 100%;
+            background-color: blue;
+            color: white;
+            font-size: 20px;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            display: flex;
+        }
+
+        #container {
+            display: flex;
+        }
+
+        nav li {
+            position: relative;
+            list-style: none;
+        }
+
+        nav li>a {
+            text-decoration: none;
+            position: relative;
+            background-color: rgb(29, 162, 97);
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            display: block;
+            padding: 12px 15px;
+        }
+        nav li:hover>a {
+            color: yellow;
+            background-color: red;
+        }
+        nav li:hover>ul {
+            display: block;
+        }
+        nav ul ul {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 100%;
+            width: 220px;
+            color: white;
+            background-color: rgb(29, 162, 97);
+        }
+
+        section {
+            background: blue;
+            color: white;
+            width: 75%;
+            margin: 15px auto;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        table {
+            margin: 0 auto;
+        }
+    
+    </style>
+</head>
+
+<body>
+    <header>BAI KIEM TRA SO 2</header>
+    <div id="container">
+        <nav>
+            <ul>
+                <li><a href="#">Lap trinh java</a></li>
+                <li><a href="#">Thiet ke web</a>
+                    <ul>
+                        <li><a href="#">Tai lieu html</a></li>
+                        <li><a href="#">Tai lieu CSS</a></li>
+                        <li><a href="#">Tai lieu javascript</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Lap trinh c#</a></li>
+                <li><a href="#">Lap trinh huong doi tuong</a></li>
+                <li><a href="#">Co so du lieu</a></li>
+            </ul>
+        </nav>
+        <section>
+            <h1>DANH SACH HOAN HAO </h1>
+            <table>
+                <tr>
+                    <td>Nhap so nguyen n</td>
+                    <td><input type="number" id="so"></td>
+                </tr>
+                <tr>
+                    <td>Tong gia tri cac so hoan hao: </td>
+                    <td><input type="number" id="tong" readonly></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button onclick="kiemTraSoHoanHao()">Kiem tra</button>
+                    </td>
+                </tr>
+            </table>
+        </section>
+    </div>
+    <footer>BAN QUYEN THUOC VE TEST 2</footer>
+</body>
+
+</html>

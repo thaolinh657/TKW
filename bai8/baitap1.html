@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ẩn Hiện Box</title>
+    <style>
+        #box {
+            width: 250px;
+            height: 120px;
+            background-color: red;
+            margin-bottom: 10px;
+        }
+        .btn {
+            background-color: green;
+            color: white;
+            padding: 6px 15px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: blue;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="box"></div>
+
+    <!-- SỬA 1: Đưa 2 nút bấm ra bên ngoài #box để không bị ẩn theo hộp -->
+    <button id="btnAn" class="btn">Ẩn</button>
+    <button id="btnHien" class="btn">Hiện</button>
+
+    <!-- SỬA 2: Đặt <script> ở cuối <body> để đảm bảo HTML đã tải xong -->
+    <script>
+        const redBox = document.getElementById("box");
+        const btnAn = document.getElementById("btnAn");
+        const btnHien = document.getElementById("btnHien");
+
+        btnAn.addEventListener('click', function() {
+            redBox.style.display = 'none'; // SỬA 3: Dùng đúng tên biến redBox
+        });
+
+        // SỬA 4: Gắn sự kiện vào btnHien thay vì btnAn
+        btnHien.addEventListener('click', function() {
+            redBox.style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>

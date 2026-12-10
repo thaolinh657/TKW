@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Content - Ma de 16878</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial; }
+
+
+        .content {
+            background: white;
+            border: 1px solid #ccc;
+            width: 900px;
+            margin: 20px auto;
+        }
+
+        .content-header {
+            background: #CCCCCC;
+            color: black;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .sort-box select {
+            border: 1px solid #0099FF;
+            padding: 4px 8px;
+            outline: none;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .item {
+            border-right: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            padding: 15px;
+        }
+        .item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+        .item img:hover {
+            transform: scale(1.08);
+            border: 1px solid #333;
+        }
+        .item a {
+            display: block;
+            color: black;
+            text-decoration: none;
+            font-size: 13px;
+            margin: 10px 0;
+            line-height: 1.4;
+        }
+        .item a:hover {
+            color: red;
+        }
+        .old-price {
+            color: black;
+            text-decoration: line-through;
+            font-size: 13px;
+        }
+        .discount {
+            background: #00CC33;
+            color: white;
+            
+        }
+        .new-price {
+            color: red;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content">
+        <!-- Thanh tiêu đề -->
+        <div class="content-header">
+            <b>MÁY LAPTOP CŨ</b>
+            <div class="sort-box">
+                <span>Sắp xếp theo: </span>
+                <select>
+                    <option>Mới nhất trước</option>
+                    <option>Giá tăng dần</option>
+                    <option>Giá giảm dần</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Danh sách 4 sản phẩm -->
+        <div class="grid">
+            <!-- Sản phẩm 1 -->
+            <div class="item">
+                <img src="sp1.jpg" alt="Laptop">
+                <a href="#">The New Macbook 12inch Gray - 2015inch - Máy đã</a>
+                <div class="new-price">17,500,000đ</div>
+            </div>
+
+            <!-- Sản phẩm 2 -->
+            <div class="item">
+                <img src="sp2.jpg" alt="Laptop">
+                <a href="#">MacBook Pro 2011 - MC724 / 13" / Core i7 / Ram 8GB/</a>
+                <div>
+                    <span class="old-price">12,800,000đ</span>
+                    <span class="discount">-10%</span>
+                </div>
+                <div class="new-price">11,400,000đ</div>
+            </div>
+
+            <!-- Sản phẩm 3 -->
+            <div class="item">
+                <img src="sp3.jpg" alt="Laptop">
+                <a href="#">Macbook Pro Retina MJLQ2 (15.4 inch, Mid 2015) - Core</a>
+                <div>
+                    <span class="old-price">34,900,000đ</span>
+                    <span class="discount">-9%</span>
+                </div>
+                <div class="new-price">31,500,000đ</div>
+            </div>
+
+            <!-- Sản phẩm 4 -->
+            <div class="item">
+                <img src="sp4.jpg" alt="iMac">
+                <a href="#">iMac ME086 - Máy tính để bàn</a>
+                <div class="new-price">18,500,000đ</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

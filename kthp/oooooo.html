@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đề 02 - Khoa CNTT - HaUI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+            background-color: #f5f5f5;
+        }
+
+        #container {
+            width: 960px;
+            margin: 0 auto;
+            background-color: white;
+            border: 1px solid #999;
+        }
+
+        /* ================= 1. HEADER ================= */
+        header {
+            background-color: #d9d9d9;
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        header img {
+            height: 65px;
+            margin-right: 40px;
+        }
+
+        header .title {
+            flex: 1;
+            text-align: center;
+            color: #333;
+        }
+
+        header h1 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        header h2 {
+            font-size: 17px;
+            font-weight: normal;
+        }
+
+        /* ================= 2. MENU 2 CẤP ================= */
+        #menu {
+            background-color: #7f7f7f;
+        }
+
+        #menu ul {
+            list-style-type: none;
+        }
+
+        #menu > ul {
+            display: flex;
+            justify-content: center;
+        }
+
+        #menu > ul > li {
+            position: relative;
+        }
+
+        #menu a {
+            display: block;
+            padding: 10px 22px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #menu a:hover {
+            background-color: #595959;
+        }
+
+        /* Menu cấp 2 xổ dọc xuống dưới */
+        #menu ul ul {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 160px;
+            background-color: #999999;
+            border: 1px solid #666;
+            z-index: 10;
+        }
+
+        #menu ul ul li {
+            border-bottom: 1px solid #777;
+        }
+
+        #menu ul ul a {
+            padding: 8px 15px;
+            font-weight: normal;
+            text-align: center;
+        }
+
+        #menu > ul > li:hover > ul {
+            display: block;
+        }
+
+        /* ================= 3. THÂN TRANG 3 CỘT ================= */
+        #main {
+            display: flex;
+            padding: 15px;
+            gap: 15px;
+        }
+
+        /* --- CỘT TRÁI: TỦ SÁCH (20%) --- */
+        #left {
+            width: 20%;
+        }
+
+        #left h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        #left ul {
+            padding-left: 20px;
+            line-height: 1.7;
+        }
+
+        #left a {
+            color: blue;
+            text-decoration: underline;
+        }
+
+        /* --- CỘT GIỮA: CONTENT TIN TỨC (55%) --- */
+        #content {
+            width: 55%;
+        }
+
+        .tin {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .tin img {
+            width: 110px;
+            height: 85px;
+            object-fit: cover;
+            border: 1px solid #ccc;
+            flex-shrink: 0;
+        }
+
+        .tin h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #000;
+        }
+
+        .tin p {
+            line-height: 1.4;
+            color: #333;
+            text-align: justify;
+        }
+
+        /* --- CỘT PHẢI: GIỎ HÀNG & TIN MỚI (25%) --- */
+        #right {
+            width: 25%;
+        }
+
+        .auth {
+            background-color: #d9d9d9;
+            padding: 5px 8px;
+            margin-bottom: 10px;
+        }
+
+        .auth a {
+            color: blue;
+            text-decoration: underline;
+        }
+
+        .box {
+            border: 1px solid #999;
+            margin-bottom: 12px;
+        }
+
+        .box h4 {
+            background-color: #bfbfbf;
+            padding: 5px 8px;
+            font-size: 13px;
+            border-bottom: 1px solid #999;
+        }
+
+        .box-body {
+            padding: 8px;
+            line-height: 1.5;
+        }
+
+        .box-body a {
+            color: blue;
+            text-decoration: underline;
+            display: block;
+        }
+
+        .box-body p {
+            margin-bottom: 8px;
+        }
+
+        /* ================= 4. FOOTER ================= */
+        footer {
+            background-color: #7f7f7f;
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <!-- 1. HEADER -->
+    <header>
+        <img src="logo.png" alt="Logo HaUI">
+        <div class="title">
+            <h1>TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP HÀ NỘI</h1>
+            <h2>KHOA CÔNG NGHỆ THÔNG TIN</h2>
+        </div>
+    </header>
+
+    <!-- 2. MENU 2 CẤP -->
+    <div id="menu">
+        <ul>
+            <li><a href="#">Kinh tế</a></li>
+            <li>
+                <a href="#">Văn hóa xã hội</a>
+                <ul>
+                    <li><a href="#">Kinh tế 1</a></li>
+                    <li><a href="#">Kinh tế 2</a></li>
+                    <li><a href="#">Kinh tế 3</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Giáo dục công</a></li>
+            <li><a href="#">Học nữa học</a></li>
+            <li><a href="#">Vừa học vừa</a></li>
+        </ul>
+    </div>
+
+    <!-- 3. THÂN TRANG 3 CỘT -->
+    <div id="main">
+        <!-- CỘT TRÁI -->
+        <div id="left">
+            <h3>Tủ sách</h3>
+            <ul>
+                <li><a href="#">Kinh tế</a></li>
+                <li>
+                    <a href="#">Văn hóa xã hội</a>
+                    <ul>
+                        <li><a href="#">Kinh tế 1</a></li>
+                        <li><a href="#">Kinh tế 2</a></li>
+                        <li><a href="#">Kinh tế 3</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Giáo dục công</a></li>
+                <li><a href="#">Học nữa học</a></li>
+                <li><a href="#">Vừa học vừa</a></li>
+            </ul>
+        </div>
+
+        <!-- CỘT GIỮA (CONTENT) -->
+        <div id="content">
+            <div class="tin">
+                <img src="logo.png" alt="Tin 1">
+                <div>
+                    <h4>Mẩu Tin Một</h4>
+                    <p>Thủ khoa đầu ra trường ĐH Dược Hà Nội Trịnh Thị Vân Anh không chỉ học giỏi mà còn hăng say tham gia các hoạt động có ý nghĩa cho xã hội.</p>
+                </div>
+            </div>
+
+            <div class="tin">
+                <img src="logo.png" alt="Tin 2">
+                <div>
+                    <h4>Mẩu Tin Hai</h4>
+                    <p>Thủ khoa đầu ra trường ĐH Dược Hà Nội Trịnh Thị Vân Anh không chỉ học giỏi mà còn hăng say tham gia các hoạt động có ý nghĩa cho xã hội.</p>
+                </div>
+            </div>
+
+            <div class="tin">
+                <img src="logo.png" alt="Tin 3">
+                <div>
+                    <h4>Mẩu Tin Ba</h4>
+                    <p>Thủ khoa đầu ra trường ĐH Dược Hà Nội Trịnh Thị Vân Anh không chỉ học giỏi mà còn hăng say tham gia các hoạt động có ý nghĩa cho xã hội.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CỘT PHẢI -->
+        <div id="right">
+            <div class="auth">
+                <a href="#">Đăng ký</a> | <a href="#">Đăng nhập</a>
+            </div>
+
+            <div class="box">
+                <h4>Giỏ hàng</h4>
+                <div class="box-body">
+                    <p>Tổng cộng: 0VNĐ</p>
+                    <a href="#">Xem giỏ hàng</a>
+                    <a href="#">Thanh toán</a>
+                </div>
+            </div>
+
+            <div class="box">
+                <h4>Hỗ trợ trực tuyến</h4>
+                <div class="box-body">
+                    <p>Admin Web</p>
+                </div>
+            </div>
+
+            <div class="box">
+                <h4>Tin mới</h4>
+                <div class="box-body">
+                    <p>Máy in Epson T50 nháy 2 đèn đỏ</p>
+                    <p>Khi dùng máy in phun Epson dùng hệ thống mực ngoài, đôi lúc bạn gặp một vài sự cố nhỏ</p>
+                    <p>Sửa lỗi máy in Epson T60,T50 không nhận mực</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. FOOTER -->
+    <footer>
+        Bản quyền khoa CNTT
+    </footer>
+</div>
+
+</body>
+</html>

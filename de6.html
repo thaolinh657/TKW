@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Đề 6</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        header,footer {
+            height: 50px;
+            width: 100%;
+            background: blue;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        nav, nav ul ul {
+            background: rgb(29, 162, 97);
+        }
+
+        nav>ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav li {
+            position: relative;
+            list-style: none;
+        }
+
+        nav a {
+            display: block;
+            padding: 12px 25px;
+            color: white;
+            text-decoration: none;
+            white-space: nowrap;
+            /* Giữ chữ trên 1 dòng */
+        }
+        nav ul ul {
+            display: none;
+            position: absolute;
+            background: rgb(29, 162, 97);
+            min-width: 240px;
+        }
+
+        nav li:hover>a {
+            background: red;
+            color: yellow;
+        }
+
+        nav li:hover>ul {
+            display: block;
+        }
+        section {
+            background: blue;
+            color: white;
+            width: 75%;
+            margin: 15px auto;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        table {
+            margin: 0 auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>BÀI KIỂM TRA SỐ 2</header>
+
+    <nav>
+        <ul>
+            <li><a href="#">Lập trình Java</a></li>
+            <li>
+                <a href="#">Thiết kế web</a>
+                <ul>
+                    <li><a href="#">Tài liệu HTML</a></li>
+                    <li><a href="#">Tài liệu CSS</a></li>
+                    <li><a href="#">Tài liệu Javascript</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Lập trình C#</a></li>
+            <li><a href="#">Lập trình Web</a></li>
+            <li><a href="#">Lập trình hướng đối tượng</a></li>
+            <li><a href="#">Cơ sở dữ liệu</a></li>
+        </ul>
+    </nav>
+
+    <section>
+        <h3>TÍNH TỔNG SỐ CHÍNH PHƯƠNG</h3>
+        <table>
+            <tr>
+                <td>Số nguyên n:</td>
+                <td><input type="text" id="n" placeholder="Nhập số nguyên n"></td>
+            </tr>
+            <tr>
+                <td>Tổng giá trị các số chính phương:</td>
+                <td><input type="text" id="kq" readonly></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <button onclick="tinh()">Tính</button>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <footer>BẢN QUYỀN THUỘC VỀ TEST 2</footer>
+
+    <script>
+        function tinh() {
+            let s = document.getElementById("n").value.trim();
+            if (s === "" || isNaN(s)) {
+                alert("Vui lòng nhập số và không để trống!");
+                return;
+            }
+            let n = parseInt(s), tong = 0;
+            // Duyệt i sao cho i*i <= n (i*i chính là các số chính phương 1, 4, 9, 16...)
+            for (let i = 1; i * i <= n; i++) {
+                tong += i * i;
+            }
+            document.getElementById("kq").value = tong;
+        }
+    </script>
+
+</body>
+
+</html>

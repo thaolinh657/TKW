@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài số 2 - Mã hóa và Giải mã</title>
+    <script>
+        var bangChuCai = "abcdefghijklmnopqrstuvwxyz";
+
+        // Hàm tìm vị trí (index từ 0 -> 25) của 1 ký tự trong bảng chữ cái
+        function timIndex(kyTu) {
+            for (var i = 0; i < bangChuCai.length; i++) {
+                if (bangChuCai[i] == kyTu) {
+                    return i;
+                }
+            }
+            return -1; // Nếu là dấu cách hoặc ký tự không nằm trong a-z
+        }
+
+        function thucHien() {
+            var chon = document.getElementById("menu").value;
+
+            // Nếu chọn 3. Thoát
+            if (chon == "3") {
+                alert("Đã thoát chương trình!");
+                document.getElementById("chuoi").value = "";
+                document.getElementById("soN").value = "";
+                document.getElementById("kq").value = "";
+                return;
+            }
+
+            var str = document.getElementById("chuoi").value.toLowerCase();
+            var n = Number(document.getElementById("soN").value);
+
+            // Kiểm tra n phải từ 1 đến 25
+            if (n < 1 || n > 25 || isNaN(n)) {
+                alert("Vui lòng nhập số n trong khoảng từ 1 đến 25!");
+                return;
+            }
+
+            var ketQua = "";
+
+            for (var i = 0; i < str.length; i++) {
+                var viTri = timIndex(str[i]);
+
+                if (viTri != -1) {
+                    var viTriMoi;
+                    if (chon == "1") {
+                        // 1. MÃ HÓA: Cộng n rồi chia lấy dư cho 26
+                        viTriMoi = (viTri + n) % 26;
+                    } else if (chon == "2") {
+                        // 2. GIẢI MÃ: Trừ n (cộng 26 để không bị âm) rồi chia lấy dư cho 26
+                        viTriMoi = (viTri - n + 26) % 26;
+                    }
+                    ketQua += bangChuCai[viTriMoi];
+                } else {
+                    // Giữ nguyên nếu là khoảng trắng hoặc ký tự đặc biệt
+                    ketQua += str[i];
+                }
+            }
+
+            document.getElementById("kq").value = ketQua;
+        }
+    </script>
+</head>
+
+<body>
+    <table border="1">
+        <tr>
+            <th colspan="2">Bài số 2: Mã hóa & Giải mã</th>
+        </tr>
+        <tr>
+            <td>Menu chức năng: </td>
+            <td>
+                <select id="menu">
+                    <option value="1">1. Mã hóa</option>
+                    <option value="2">2. Giải mã</option>
+                    <option value="3">3. Thoát</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td>Nhập chuỗi: </td>
+            <td><input type="text" id="chuoi" placeholder="VD: x"></td>
+        </tr>
+        <tr>
+            <td>Nhập số n (1 - 25): </td>
+            <td><input type="number" id="soN" min="1" max="25" placeholder="VD: 4"></td>
+        </tr>
+        <tr>
+            <td>Kết quả: </td>
+            <td><input type="text" id="kq" readonly></td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center">
+                <button onclick="thucHien()">Thực hiện</button>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

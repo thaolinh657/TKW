@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function sapxep() {
+            var str = document.getElementById("Nhap").value;
+            var mangso = str.split(",");
+            for (var i = 0; i < mangso.length - 1; i++) {
+                for (var j = i + 1; j < mangso.length; j++) {
+                    if (mangso[i] > mangso[j]) {
+                        var temp = mangso[i];
+                        mangso[i] = mangso[j];
+                        mangso[j] = temp;
+                    }
+                }
+            }
+            document.getElementById("sx").value = mangso.join(",");
+        }
+        function timXHnhieu() {
+            var str = document.getElementById("Nhap").value;
+            var arr1 = str.split(",");
+            var maxCount = 0;
+            var item;
+
+            for (var i = 0; i < arr1.length; i++) {
+                var count = 0;
+
+                for (var j = i; j < arr1.length; j++) {
+                    if (arr1[i] == arr1[j]) {
+                        count++;
+                    }
+                }
+                if (count > maxCount) {
+                    maxCount = count;
+                    item = arr1[i];
+                }
+            }
+           document.getElementById("XH").value = item + " ( " + maxCount + " times )";
+        }
+        function timTrungLap() {
+            var str = document.getElementById("Nhap").value;
+            var arr1 = str.split(",");
+            for (var k = 0; k < arr1.length; k++) {
+                arr1[k] = arr1[k].trim();
+            }
+
+            var daXet = [];
+            var ketQua = "";
+
+            for (var i = 0; i < arr1.length; i++) {
+                // Kiểm tra xem phần tử này đã đếm chưa (thay cho includes nếu muốn thuần vòng lặp)
+                var daCo = false;
+                for (var m = 0; m < daXet.length; m++) {
+                    if (daXet[m] == arr1[i]) {
+                        daCo = true;
+                        break;
+                    }
+                }
+
+                // Nếu chưa đếm thì bắt đầu đếm
+                if (!daCo) {
+                    var count = 0;
+                    for (var j = i; j < arr1.length; j++) {
+                        if (arr1[i] == arr1[j]) {
+                            count++;
+                        }
+                    }
+                    daXet.push(arr1[i]); // Lưu lại để lần sau không đếm nữa
+
+                    if (count > 1) {
+                        ketQua += arr1[i] + " ( " + count + " times ) ";
+                    }
+                }
+            }
+
+            document.getElementById("TL").value = ketQua.trim();
+        }
+    </script>
+</head>
+
+<body>
+    <table border="1">
+        <tr>
+            <th colspan="2">Bài 8</th>
+        </tr>
+        <tr>
+            <td>Mảng: </td>
+            <td><input type="text" id="Nhap"></td>
+        </tr>
+        <tr>
+            <td>Sắp xếp: </td>
+            <td><input type="text" id="sx" readonly></td>
+        </tr>
+        <tr>
+            <td>PT xuat hien nhieu nhat: </td>
+            <td><input type="text" id="XH" readonly></td>
+        </tr>
+        <tr>
+            <td>Các PT trùng lặp: </td>
+            <td><input type="text" id="TL" readonly size="45"></td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center">
+                <button onclick="sapxep()">Sắp xếp</button>
+                <button onclick="timXHnhieu()">PT xuat hien nhieu nhat</button>
+                <button onclick="timTrungLap()">Tìm trùng lặp</button>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

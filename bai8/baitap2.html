@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập về chuỗi</title>
+
+    <script>
+        // Câu a: Đếm số từ trong câu
+        function demTu() {
+            var st = document.getElementById("cauNhap").value.trim();
+
+            // Nếu chuỗi rỗng (hoặc chỉ toàn dấu cách) thì số từ là 0
+            if (st === "") {
+                document.getElementById("soTu").value = 0;
+                return;
+            }
+
+            // Tách chuỗi dựa trên 1 hoặc nhiều khoảng trắng liên tiếp (\s+)
+            var mangTu = st.split(/\s+/);
+            document.getElementById("soTu").value = mangTu.length;
+        }
+
+        // Câu b: Chuẩn hóa câu
+        // Câu b: Chuẩn hóa câu (bao gồm cả khoảng cách với dấu phẩy)
+        function xuatCau() {
+            var st = document.getElementById("cauNhap").value;
+
+            // 1. Xóa khoảng trắng thừa ở đầu và cuối câu
+            st = st.trim();
+
+            if (st === "") {
+                document.getElementById("cauChuanHoa").value = "";
+                return;
+            }
+
+            // 2. Gom nhiều khoảng trắng liên tiếp thành 1 khoảng trắng duy nhất
+            st = st.replace(/\s+/g, " ");
+
+            // 3. Xóa khoảng trắng đứng trước dấu phẩy (VD: "a , b" -> "a, b")
+            st = st.replace(/\s+,/g, ",");
+
+            // 4. Đảm bảo sau dấu phẩy luôn có 1 khoảng trắng (VD: "a,b" -> "a, b")
+            // (?!$) giúp không thêm dấu cách thừa nếu dấu phẩy nằm ở cuối cùng của câu
+            st = st.replace(/,\s*(?!$)/g, ", ");
+
+            // 5. Viết hoa ký tự đầu tiên của câu
+            st = st.charAt(0).toUpperCase() + st.slice(1);
+
+            document.getElementById("cauChuanHoa").value = st;
+        }
+    </script>
+</head>
+
+<body>
+    <table>
+        <tr>
+            <th colspan="2">Bài tập về chuỗi</th>
+        </tr>
+        <tr>
+            <td>Câu nhập vào:</td>
+            <td><input type="text" id="cauNhap"></td>
+        </tr>
+        <tr>
+            <td>Số từ:</td>
+            <td><input type="text" id="soTu" readonly></td>
+        </tr>
+        <tr>
+            <td>Câu đã chuẩn hóa:</td>
+            <td><input type="text" id="cauChuanHoa" readonly></td>
+        </tr>
+        <tr>
+            <td style="text-align: center;">
+                <button onclick="demTu()">Đếm từ</button>
+            </td>
+            <td style="text-align: center;">
+                <button onclick="xuatCau()">Xuất câu</button>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

@@ -1,0 +1,264 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+.header {
+    display: flex;
+    align-items: center;
+    background-color: #FED100;
+}
+
+.logo img {
+    display: block;
+    margin-right: 15px;
+}
+
+.search-box {
+    margin-right: 20px;
+}
+
+.header-nav {
+    display: flex;
+    flex-grow: 1;
+    justify-content: space-around;
+    align-items: center;
+}
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #000000;           
+}
+
+.nav-item:hover {
+    background-color: #FFFFFF;
+    color: red;
+}
+
+
+.main-container {
+    display: flex;
+    width: 1000px;
+    margin: 15px auto;
+}
+
+.content {
+    flex-grow: 1;
+    margin-left: 20px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    min-height: 400px;
+}
+
+.menu-container {
+    width: 250px;
+    position: relative;
+}
+
+/* Tiêu đề "DANH MỤC SẢN PHẨM" */
+.menu-title {
+    background-color: #336699;
+    color: #FFFFFF;
+    font-weight: bold;
+    font-size: 13px;
+    padding: 10px 12px;
+}
+
+/* Menu cấp 1 */
+.menu-list {
+    list-style: none;
+}
+
+.menu-list li {
+    position: relative;
+    background-color: #CCCCCC;           
+    border-bottom: 1px dotted #888888; 
+}
+
+.menu-list li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 12px;
+    color: #000000;                     
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* Di chuột vào Menu cấp 1: đổi chữ thành #FFFF33 (vàng) */
+.menu-list li:hover > a {
+    color: #FFFF33;
+}
+
+/* Menu cấp 2 (ẩn mặc định) */
+.submenu {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 220px;
+    background-color: #FFFFFF;          /* Nền trắng */
+    border: 1px solid #CCCCCC;          /* Viền 1px */
+    list-style: none;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    z-index: 100;
+}
+
+.submenu li {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+.submenu li a {
+    color: #000000;                     /* Chữ đen */
+    padding: 8px 12px;
+    /* font-size: 12px; */
+    /* display: block; */
+}
+
+.submenu li a:hover {
+    background-color: #f5f5f5;
+    color: #336699;
+}
+
+/* Rê chuột vào mục Máy tính bảng để hiện menu cấp 2 */
+.has-submenu:hover .submenu {
+    display: block;
+}
+/* ================== PHẦN CONTENT (HÌNH 4) ================== */
+.content {
+    flex-grow: 1;
+    margin-left: 20px;
+    background-color: #FFFFFF;       /* Content có nền màu trắng */
+    border: 1px solid #0099FF;       /* Viền khung nội dung */
+}
+
+/* Thanh tiêu đề và bộ lọc */
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #CCCCCC;       /* Tiêu đề có nền xám (#CCCCCC) */
+    padding: 8px 12px;
+}
+
+.category-title {
+    color: #000000;                  /* Chữ màu đen */
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.sort-box {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    color: #333333;
+}
+
+/* Hộp lựa chọn có viền màu xanh nước biển (#0099FF) */
+.sort-box select {
+    margin-left: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    border: 1px solid #0099FF;       /* Viền màu xanh nước biển */
+    border-radius: 3px;
+    outline: none;
+    background-color: #FFFFFF;
+}
+
+/* Lưới hiển thị các sản phẩm */
+.product-grid {
+    display: flex;
+    /* flex-wrap: wrap; */
+    background-color: #FFFFFF;
+}
+
+/* Từng ô sản phẩm */
+.product-item {
+    width: 25%;                      /* 4 sản phẩm trên 1 dòng */
+    border-right: 1px solid #EEEEEE;
+    border-bottom: 1px solid #EEEEEE;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-item:nth-child(4n) {
+    border-right: none;
+}
+
+/* Khung bọc ảnh sản phẩm */
+.product-thumb {
+    width: 100%;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+/* Ảnh sản phẩm: Khi di chuyển vào phóng to và xuất hiện thêm đường viền */
+.product-thumb img {
+    max-width: 90%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease, border 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.product-thumb img:hover {
+    transform: scale(1.1);           /* Phóng to lên */
+    border: 1px solid #0099FF;       /* Xuất hiện thêm đường viền ảnh */
+}
+
+/* Tên sản phẩm: Chữ màu đen, di chuyển vào chuyển sang màu đỏ */
+.product-name {
+    font-size: 11px;
+    color: #000000;                  /* Chữ màu đen */
+    text-decoration: none;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    min-height: 32px;
+    display: block;
+}
+
+.product-name:hover {
+    color: red;                      /* Di chuyển vào chuyển sang màu đỏ */
+}
+
+/* Khung giá sản phẩm */
+.price-box {
+    font-size: 11px;
+    margin-top: auto;
+}
+
+/* Đơn giá chưa giảm: chữ màu đen, gạch ngang */
+.price-old {
+    color: #000000;                  /* Chữ màu đen */
+    text-decoration: line-through;
+    margin-right: 4px;
+}
+
+/* Thông tin giảm giá: nền xanh lá cây (#00CC33), chữ màu trắng */
+.discount-badge {
+    background-color: #00CC33;       /* Nền xanh lá cây */
+    color: #FFFFFF;                  /* Chữ màu trắng */
+    padding: 1px 4px;
+    border-radius: 2px;
+    font-size: 10px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* Đơn giá đã giảm: chữ màu đỏ */
+.price-current {
+    color: red;                      /* Chữ màu đỏ */
+    font-weight: bold;
+    font-size: 12px;
+    margin-top: 3px;
+}

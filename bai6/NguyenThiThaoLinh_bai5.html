@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý điểm</title>
+    
+    <script>
+        function tinhtong() {
+            let toanVal = document.getElementById("toan").value.trim();
+            let vanVal = document.getElementById("van").value.trim();
+            let anhVal = document.getElementById("anh").value.trim();
+
+            // 1. Kiểm tra không để trống
+            if (toanVal === "" || vanVal === "" || anhVal === "") {
+                alert("Vui lòng nhập đầy đủ điểm các môn!");
+                return;
+            }
+
+            let a = parseFloat(toanVal);
+            let b = parseFloat(vanVal);
+            let c = parseFloat(anhVal);
+
+            // 2. Kiểm tra có phải là số hợp lệ không
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                alert("Điểm nhập vào phải là số hợp lệ!");
+                return;
+            }
+
+            // 3. Kiểm tra khoảng điểm từ 0 đến 10
+            if (a < 0 || a > 10 || b < 0 || b > 10 || c < 0 || c > 10) {
+                alert("Vui lòng nhập điểm các môn nằm trong khoảng từ 0 đến 10!");
+                return;
+            }
+
+            // 4. Tính toán và hiển thị khi dữ liệu đã hợp lệ
+            let tong = a + b + c;
+            // Làm tròn tối đa 2 chữ số thập phân (nếu là số lẻ)
+            document.getElementById("tong").value = Math.round(tong * 100) / 100;
+
+            if (tong >= 15) {
+                document.getElementById("ketqua").value = "Đỗ";
+            } else {
+                document.getElementById("ketqua").value = "Trượt";
+            }
+        }
+
+        function xoa() {
+            document.getElementById("MHS").value = "";
+            document.getElementById("hoten").value = "";
+            document.getElementById("toan").value = "";
+            document.getElementById("van").value = "";
+            document.getElementById("anh").value = "";
+            document.getElementById("tong").value = "";
+            document.getElementById("ketqua").value = "";
+            document.getElementById("MHS").focus();
+        }
+    </script>
+</head>
+<body>
+
+    <table border="1">
+        <tr>
+            <th colspan="2">QUẢN LÝ ĐIỂM</th>
+        </tr>
+        <tr>
+            <td>Mã học sinh:</td>
+            <td><input type="text" id="MHS" placeholder="VD: 225600780"></td>
+        </tr>
+        <tr>
+            <td>Họ tên:</td>
+            <td><input type="text" id="hoten" placeholder="VD: Nguyễn Linh"></td>
+        </tr>
+        <tr>
+            <td>Điểm toán:</td>
+            <td><input type="number" id="toan" step="any" placeholder="VD: 8.5"></td>
+        </tr>
+        <tr>
+            <td>Điểm văn:</td>
+            <td><input type="number" id="van" step="any" placeholder="VD: 7"></td>
+        </tr>
+        <tr>
+            <td>Điểm ngoại ngữ:</td>
+            <td><input type="number" id="anh" step="any" placeholder="VD: 9"></td>
+        </tr>
+        <tr>
+            <td>Tổng điểm:</td>
+            <td><input type="text" id="tong" readonly></td>
+        </tr>
+        <tr>
+            <td>Kết quả:</td>
+            <td><input type="text" id="ketqua" readonly></td>
+        </tr>
+        <tr>
+            <td colspan="2" class="actions">
+                <button onclick="tinhtong()">Tính</button>
+                <button onclick="xoa()">Xóa</button>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

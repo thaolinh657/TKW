@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function daonguoc() {
+            var chuoi = document.getElementById("chuoi").value;
+            var mang = "";
+            for (var i = chuoi.length - 1; i >= 0; i--) {
+                mang += chuoi[i];
+            }
+            document.getElementById("dn").value = mang;
+        }
+
+        function viethoa() {
+            var chuoi = document.getElementById("chuoi").value;
+            var mangTu = chuoi.split(" ");
+
+            for (var i = 0; i < mangTu.length; i++) {
+                mangTu[i] = mangTu[i][0].toUpperCase() + mangTu[i].slice(1).toLowerCase();
+            }
+
+            document.getElementById("vh").value = mangTu.join(" ");
+        }
+
+        function kiemtra() {
+            var chuoi = document.getElementById("chuoi").value;
+            if (chuoi.startsWith("Java")) {
+                document.getElementById("ktr").value = "Có (True)";
+            } else {
+                document.getElementById("ktr").value = "Không (False)";
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <table border="1">
+        <tr>
+            <td>Nhap chuoi: </td>
+            <td><input type="text" id="chuoi"></td>
+        </tr>
+        <tr>
+            <td>Chuoi dao nguoc: </td>
+            <td><input type="text" id="dn" readonly></td>
+        </tr>
+        <tr>
+            <td>Chuoi viet hoa: </td>
+            <td><input type="text" id="vh" readonly></td>
+        </tr>
+        <tr>
+            <td>Chuoi co bat dau bang Java </td>
+            <td><input type="text" id="ktr" readonly></td>
+        </tr>
+        <tr>
+            <td>
+                <button onclick="daonguoc()">Dao nguoc</button>
+                <button onclick="viethoa()">viethoa</button>
+                <button onclick="kiemtra()">kiemtra</button>
+            </td>
+
+
+        </tr>
+    </table>
+</body>
+
+</html>

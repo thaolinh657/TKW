@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Đề 5</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        header,
+        footer {
+            background: blue;
+            color: white;
+            height: 50px;
+            font: bold 20px serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clear: both;
+            /* Thay thế luôn cho div container */
+        }
+
+        /* Chia cột bằng Float */
+        menu {
+            float: left;
+            width: 22%;
+            background: rgb(29, 162, 97);
+        }
+
+        section {
+            float: left;
+            width: 78%;
+            padding: 15px;
+        }
+
+        /* Xử lý Menu dọc cấp 1 & 2 */
+        menu ul {
+            list-style: none;
+            background: rgb(29, 162, 97);
+        }
+
+        menu li {
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        menu a {
+            display: block;
+            padding: 12px 15px;
+            color: white;
+            font: bold 18px serif;
+            text-decoration: none;
+        }
+
+        menu li:hover {
+            background: red;
+            color: yellow;
+        }
+
+        menu ul ul {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 100%;
+            width: 220px;
+        }
+
+        menu li:hover>ul {
+            display: block;
+        }
+
+        /* Form bằng Table */
+        table {
+            background: blue;
+            color: white;
+            width: 85%;
+            margin: 0 auto;
+            padding: 20px;
+            border-radius: 12px;
+            border-spacing: 12px;
+        }
+
+        input {
+            width: 90%;
+            padding: 4px;
+        }
+        button {
+            padding: 3px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>BÀI KIỂM TRA SỐ 2</header>
+
+    <menu>
+        <ul>
+            <li><a href="#">Lập trình Java</a></li>
+            <li>
+                <a href="#">Thiết kế web</a>
+                <ul>
+                    <li><a href="#">Tài liệu HTML</a></li>
+                    <li><a href="#">Tài liệu CSS</a></li>
+                    <li><a href="#">Tài liệu Javascript</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Lập trình C#</a></li>
+            <li><a href="#">Lập trình Web</a></li>
+            <li><a href="#">Lập trình hướng đối tượng</a></li>
+            <li><a href="#">Cơ sở dữ liệu</a></li>
+        </ul>
+    </menu>
+
+    <section>
+        <table>
+            <tr>
+                <th colspan="2">ĐẾM SỐ TỪ TRONG CÂU</th>
+            </tr>
+            <tr>
+                <td>Nhập một câu:</td>
+                <td><input type="text" id="chuoi" placeholder="Nhập một chuỗi"></td>
+            </tr>
+            <tr>
+                <td>Số từ trong câu:</td>
+                <td><input type="text" id="sotu" readonly></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <button onclick="dem()">Đếm</button>
+                </td>
+            </tr>
+        </table>
+    </section>
+    a
+    <footer>BẢN QUYỀN THUỘC VỀ TEST 2</footer>
+
+    <script>
+        function dem() {
+            let s = document.getElementById("chuoi").value.trim();
+            if (s === "") {
+                alert("Vui lòng không để trống câu!");
+                return;
+            }
+            // Tách chuỗi theo 1 hoặc nhiều khoảng trắng liên tiếp (\s+)
+            let mangTu = s.split(/\s+/);
+            document.getElementById("sotu").value = mangTu.length;
+        }
+    </script>
+
+</body>
+
+</html>

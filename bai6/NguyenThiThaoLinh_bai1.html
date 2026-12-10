@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bai1</title>
+    <script>
+        function tinhtong(){
+            let giovao = parseFloat(document.getElementById("giovao").value);
+            let giora = parseFloat(document.getElementById("giora").value);
+            let tongtien=0;
+            if(isNaN(giovao) || isNaN(giora)){
+                alert("vui long nhap day do gio vao gio ra");
+                return;
+            }
+            if(giovao >= giora){
+                alert("gio ra phai lon hon gio vao");
+                return ;
+            }
+            if(giovao < 0 || giora >24){
+                alert("gio phai nam torng khoang 0 den 24");
+                return;
+            }
+            if(giora <= 18){
+                tongtien=(giora - giovao)*40000;
+            }else if(giovao >= 18){
+                 tongtien=(giora - giovao)*60000;
+            }else {
+                let tientruoc18 = (18-giovao)*40000;
+                let tiensau18 =(giora-18)*60000;
+                tongtien = tientruoc18+tiensau18;
+            }
+            document.getElementById("tongtien").value=tongtien.toLocaleString('vi-VN')+"VND";
+        }
+        function xoaform(){
+            document.getElementById("giovao").value="";
+            document.getElementById("giora").value="";
+            document.getElementById("tongtien").value="";
+        }
+    </script>
+</head>
+<body>
+    <table border="1">
+        <tr>
+            <th colspan="2"> Tính Tiền Karaoke</th>
+        </tr>
+        <tr>
+            <td class="lable-col"> Gio vao</td>
+            <td class ="input-col"><input type="number" id="giovao" placeholder="vidu: 14"></td>
+        </tr>
+        <tr>
+             <td class="lable-col"> Gio ra</td>
+            <td class ="input-col"><input type="number" id="giora" placeholder="vidu: 14"></td>
+        </tr>
+        <tr>
+             <td class="lable-col"> tong tien</td>
+            <td class ="input-col"><input type="text" id="tongtien" readonly></td>
+        </tr>
+        <tr>
+            <td colspan="2" class ="button-row">
+                <button onclick="xoaform()">xoa</button>
+                <button onclick="tinhtong()">tong</button>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

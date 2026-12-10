@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 2 và 3 - Xử lý chuỗi</title>
+    <script>
+        function kiemTraHA() {
+            var st = document.getElementById("nhapChuoi").value;
+            var demH = 0;
+            var demA = 0;
+
+            for (var i = 0; i < st.length; i++) {
+                if (st[i] == 'h') {
+                    demH++;
+                }
+                if (st[i] == 'a') {
+                    demA++;
+                }
+            }
+
+            var ketLuan = "";
+            if (demH == demA) {
+                ketLuan = "vậy số lượng bằng nhau";
+            } else {
+                ketLuan = "vậy số lượng không bằng nhau";
+            }
+
+            document.getElementById("kqBai2").value = 
+                "h xuất hiện " + demH + " lần, a xuất hiện " + demA + " lần " + ketLuan;
+        }
+        function chuyenHoaThuong() {
+            var st = document.getElementById("nhapChuoi").value;
+            var ketQua = "";
+
+            for (var i = 0; i < st.length; i++) {
+                if (st[i] == st[i].toUpperCase()) {
+                    ketQua += st[i].toLowerCase();
+                } else {
+                    ketQua += st[i].toUpperCase();
+                }
+            }
+
+            document.getElementById("kqBai3").value = ketQua;
+        }
+    </script>
+</head>
+
+<body>
+    <table border="1">
+        <tr>
+            <th colspan="2">Bài tập Chuỗi (Bài 2 & Bài 3)</th>
+        </tr>
+        <tr>
+            <td>Nhập chuỗi: </td>
+            <td>
+                <input type="text" id="nhapChuoi" size="55" placeholder="VD: học Java thật vi diệu / I love You">
+            </td>
+        </tr>
+        <tr>
+            <td>KQ Bài 2 (Đếm 'h' và 'a'): </td>
+            <td>
+                <input type="text" id="kqBai2" size="55" readonly>
+            </td>
+        </tr>
+        <tr>
+            <td>KQ Bài 3 (Đảo Hoa/Thường): </td>
+            <td>
+                <input type="text" id="kqBai3" size="55" readonly>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center">
+                <button onclick="kiemTraHA()">Kiểm tra 'h' và 'a' (Bài 2)</button>
+                <button onclick="chuyenHoaThuong()">Đổi Hoa - Thường (Bài 3)</button>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập Mảng & Chuỗi</title>
+    <script>
+
+        function congHaiMang() {
+            var str1 = document.getElementById("arr1").value;
+            var str2 = document.getElementById("arr2").value;
+            var array1 = str1.split(",").map(Number);
+            var array2 = str2.split(",").map(Number);
+            var ketQua = [];
+
+            var maxLen = array1.length > array2.length ? array1.length : array2.length;
+
+            for (var i = 0; i < maxLen; i++) {
+                var so1 = (i < array1.length) ? array1[i] : 0;
+                var so2 = (i < array2.length) ? array2[i] : 0;
+                ketQua.push(so1 + so2);
+            }
+
+            document.getElementById("kqBai1").value = "[" + ketQua.join(", ") + "]";
+        }
+        function kiemTraChuoi() {
+            var st1 = document.getElementById("st1").value;
+            var st2 = document.getElementById("st2").value;
+
+            // Tách mảng -> sắp xếp -> nối lại để so sánh
+            var sapXep1 = st1.split("").sort().join("");
+            var sapXep2 = st2.split("").sort().join("");
+
+            if (st1.length === st2.length && sapXep1 === sapXep2) {
+                document.getElementById("kqBai2").value = "true";
+            } else {
+                document.getElementById("kqBai2").value = "false";
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <table border="1">
+        <tr>
+            <th colspan="2">Bài số 1: Tính tổng 2 mảng theo vị trí</th>
+        </tr>
+        <tr>
+            <td>Mảng 1 (array1): </td>
+            <td><input type="text" id="arr1" size="35"></td>
+        </tr>
+        <tr>
+            <td>Mảng 2 (array2): </td>
+            <td><input type="text" id="arr2"  size="35"></td>
+        </tr>
+        <tr>
+            <td>Kết quả: </td>
+            <td><input type="text" id="kqBai1" readonly size="35"></td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center">
+                <button onclick="congHaiMang()">Tính tổng 2 mảng</button>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+
+    <!-- BẢNG BÀI SỐ 2 -->
+    <table border="1">
+        <tr>
+            <th colspan="2">Bài số 2: Kiểm tra sắp xếp kí tự 2 chuỗi</th>
+        </tr>
+        <tr>
+            <td>Chuỗi 1 (st1): </td>
+            <td><input type="text" id="st1" size="35"></td>
+        </tr>
+        <tr>
+            <td>Chuỗi 2 (st2): </td>
+            <td><input type="text" id="st2" size="35"></td>
+        </tr>
+        <tr>
+            <td>Kết quả: </td>
+            <td><input type="text" id="kqBai2" readonly size="35"></td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center">
+                <button onclick="kiemTraChuoi()">Kiểm tra</button>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>
